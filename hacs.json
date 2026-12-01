@@ -32,5 +32,6 @@
     "US"
   ],
   "zip_release": true,
-  "filename": "lidl.zip"
+  "filename": "lidl.zip",
+  "homeassistant": "2026.12.0"
 }

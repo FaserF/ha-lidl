@@ -2,10 +2,12 @@
   <h1>Lidl Weekly Offers (for Home Assistant) 🛒</h1>
   <p><strong>A secure, robust Home Assistant integration that fetches weekly offers, discounts, upcoming deal previews, coupons, and digital receipts for your local Lidl store directly from the official Lidl Plus API.</strong></p>
 
-  [![Home Assistant Marketplace](https://img.shields.io/badge/Home_Assistant-Marketplace-41BDF5.svg?style=for-the-badge&logo=homeassistant&logoColor=white)](https://www.home-assistant.io)
+<!-- ha-marketplace:exclude-start -->
+  [![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/Home_Assistant-Marketplace-41BDF5.svg?style=for-the-badge&logo=homeassistant&logoColor=white)](https://www.home-assistant.io)
   [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-lidl/latest/lidl.zip?label=Downloads%20(Current%20release)&style=for-the-badge)](https://github.com/FaserF/ha-lidl/releases)
   [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-lidl?style=for-the-badge)](https://github.com/FaserF/ha-lidl/releases)
   [![License](https://img.shields.io/github/license/FaserF/ha-lidl?style=for-the-badge)](LICENSE)
+<!-- ha-marketplace:exclude-end -->
 </div>
 
 ---
@@ -98,9 +100,10 @@ It groups all sensors under a single market device and implements advanced lock-
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
 ## 📦 Installation
 
-### Home Assistant Marketplace (Recommended)
+### Home Assistant Marketplace (fka HACS) (Recommended)
 
 This integration is available via the official Home Assistant **Marketplace** (HA 2026.11+) or as a custom repository.
 
@@ -144,6 +147,7 @@ This integration supports **28 countries** operating on the Lidl Plus API infras
 - **🇨🇦 / 🇦🇺 / 🇳🇿 / 🇯🇵 / 🇨🇳 / Non-Lidl countries**: Lidl does not operate stores or Lidl Plus mobile services in these regions.
 
 ---
+<!-- ha-marketplace:exclude-end -->
 
 ## ⚙️ Configuration
 

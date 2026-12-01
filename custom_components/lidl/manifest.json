@@ -1,6 +1,9 @@
 {
   "domain": "lidl",
   "name": "Lidl Weekly Offers",
+  "categories": [
+    "productivity_information.shopping_groceries"
+  ],
   "codeowners": [
     "@FaserF"
   ],
