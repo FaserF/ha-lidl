@@ -206,6 +206,7 @@ class LidlDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             "es": "SpainEcommerceClient",
             "it": "ItalyEcommerceClient",
             "gb": "UkEcommerceClient",
+            "ni": "UkEcommerceClient",
             "us": "USAEcommerceClient",
             "pl": "PolandEcommerceClient",
             "cz": "CzechEcommerceClient",

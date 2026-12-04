@@ -60,6 +60,7 @@ SUPPORTED_COUNTRIES = {
     "LT": "Lithuania",
     "LU": "Luxembourg",
     "LV": "Latvia",
+    "NI": "Northern Ireland",
     "NL": "Netherlands",
     "PL": "Poland",
     "PT": "Portugal",

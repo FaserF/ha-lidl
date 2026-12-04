@@ -29,6 +29,7 @@ from custom_components.lidl.coordinator import LidlDataUpdateCoordinator
         ("DK", "da-DK"),
         ("FR", "fr-FR"),
         ("GB", "en-GB"),  # special case
+        ("NI", "en-GB"),  # Northern Ireland
         ("GR", "el-GR"),
         ("PL", "pl-PL"),
         ("SE", "sv-SE"),
@@ -50,6 +51,7 @@ def test_language_for_country(country: str, expected: str) -> None:
         ("AT", "at"),
         ("FR", "fr"),
         ("GB", "com"),  # lidl.com
+        ("NI", "co.uk"),  # lidl.co.uk
         ("US", "com"),  # lidl.com
         ("de", "de"),
         ("us", "com"),

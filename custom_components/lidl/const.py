@@ -50,6 +50,7 @@ _COUNTRY_LANGUAGE_MAP: dict[str, str] = {
     "LT": "lt-LT",
     "LU": "fr-LU",
     "LV": "lv-LV",
+    "NI": "en-GB",
     "NL": "nl-NL",
     "PL": "pl-PL",
     "PT": "pt-PT",
@@ -64,6 +65,7 @@ _COUNTRY_LANGUAGE_MAP: dict[str, str] = {
 _COUNTRY_TLD_OVERRIDES: dict[str, str] = {
     "US": "com",
     "GB": "com",
+    "NI": "co.uk",
 }
 
 # Multilingual countries where users may pick a preferred UI/coupon language.
