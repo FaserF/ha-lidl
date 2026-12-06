@@ -20,6 +20,7 @@
 | [🛠️ Options](#-options-flow) | [🧑‍💻 Development](#-development) | [📄 License](#-license) | |
 
 ### Why use this integration?
+
 Instead of scraping brittle public HTML pages (which constantly break) or using heavy headless browser setups, this integration connects directly to Lidl's official mobile app backend endpoints. By utilizing `curl_cffi` for advanced TLS fingerprinted client impersonation, it retrieves structured weekly store brochures and discount offers in real-time.
 
 ---
@@ -96,7 +97,6 @@ It groups all sensors under a single market device and implements advanced lock-
 | :--- | :--- | :--- |
 | **Home Assistant Green & Official Hardware** | Recommended hardware foundation for local Home Assistant integrations | [Official Device Page →](https://fabiseitz.de/go/ha-hardware) |
 | **Home Assistant Connect ZBT-1 (Zigbee / Thread)** | Local Zigbee2MQTT, ZHA & Matter-over-Thread wireless mesh | [Official Device Page →](https://fabiseitz.de/go/ha-zigbee) |
-
 
 ---
 
@@ -215,9 +215,11 @@ After you submit the MFA code, Lidl's server redirects to `com.lidlplus.app://ca
 4. **Enter the MFA code** when prompted and submit it.
 5. The browser shows **"Hoppla!"** or a blank page — **this is normal and expected**.
 6. **In the Network tab**, search for `com.lidlplus.app` — you will see a failed request with a URL like:
-   ```
+
+   ```text
    com.lidlplus.app://callback?code=XXXXXXXXXXXXXXXXXX&state=...
    ```
+
 7. **Right-click that request → Copy → Copy link address** (or click it and copy "Request URL" from the Headers panel).
 8. **Paste the full URL** into the text field in Home Assistant and submit.
 9. Home Assistant extracts the code, exchanges it for a token — done.
@@ -234,6 +236,7 @@ You can generate and exchange the code yourself without relying on the HA UI. Us
 #### Step 1: Generate PKCE values
 
 In Python (any machine):
+
 ```python
 import base64, hashlib, secrets
 
@@ -251,7 +254,8 @@ print(f"verifier={verifier}\nchallenge={challenge}\nnonce={nonce}\nstate={state}
 #### Step 2: Open the OAuth authorization URL in a browser
 
 Replace `COUNTRY` (e.g. `DE`) and use the generated values:
-```
+
+```text
 https://accounts.lidl.com/connect/authorize?client_id=LidlPlusNativeClient&redirect_uri=com.lidlplus.app%3A%2F%2Fcallback&response_type=code&scope=openid%20profile%20offline_access%20lpprofile%20lpapis&code_challenge=CHALLENGE&code_challenge_method=S256&Country=COUNTRY&language=LANG-COUNTRY&nonce=NONCE&state=STATE
 ```
 
@@ -260,6 +264,7 @@ Log in → complete MFA → copy the `com.lidlplus.app://callback?code=XXX` URL 
 #### Step 3: Exchange the code for a refresh token
 
 **Windows (PowerShell):**
+
 ```powershell
 $body = @{
     grant_type    = "authorization_code"
@@ -273,6 +278,7 @@ $headers = @{ Authorization = "Basic $b64" }
 ```
 
 **macOS / Linux (cURL):**
+
 ```bash
 curl -s -X POST https://accounts.lidl.com/connect/token \
   -H "Authorization: Basic TGlkbFBsdXNOYXRpdmVDbGllbnQ6c2VjcmV0" \
@@ -301,7 +307,6 @@ Copy the `refresh_token` value and paste it in Home Assistant.
 
 ---
 
-
 ## 🛠️ Options Flow
 
 You can adjust settings at any time:
@@ -319,6 +324,7 @@ You can adjust settings at any time:
 The community has built dedicated cards to display Lidl discounts beautifully in your dashboard.
 
 ### Custom Discounts Card
+
 A dedicated Lovelace card maintained by the community:
 
 [![Discounts Card](https://img.shields.io/badge/Lovelace-%20Discounts%20Card-brightgreen?style=for-the-badge&logo=home-assistant)](https://github.com/schblondie/discounts-card)
@@ -328,20 +334,26 @@ A dedicated Lovelace card maintained by the community:
 ## 🧑‍💻 Development
 
 ### Ruff Linter
+
 Ensure formatting and import order matches:
+
 ```bash
 ruff check . --fix
 ruff format .
 ```
 
 ### Type Checking
+
 Ensure all files pass strict type checking:
+
 ```bash
 mypy .
 ```
 
 ### Running Tests
+
 Verify your changes against the test suite:
+
 ```bash
 pytest
 ```
