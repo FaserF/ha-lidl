@@ -1,0 +1,2 @@
+# www.lidl.de Akamai CDN rejects lychee's HTTP/2 client with a protocol error
+^https://www\.lidl\.de/lidl-plus$
