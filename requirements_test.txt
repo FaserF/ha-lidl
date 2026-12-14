@@ -2,3 +2,5 @@ curl_cffi==0.17.1
 pydantic==2.14.4
 lidl-plus==0.3.5
 qrcode==8.2
+pytest_socket
+homeassistant==2024.11.0
