@@ -13,7 +13,10 @@ from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers import storage
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.helpers.update_coordinator import (
+    DataUpdateCoordinator,
+    UpdateFailedUnreachable,
+)
 from homeassistant.util import dt as dt_util
 
 from .api import LidlAPIClient, Offer
@@ -477,7 +480,7 @@ class LidlDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 )
                 return self.data
 
-            raise UpdateFailed(f"Error communicating with Lidl API: {err}") from err
+            raise UpdateFailedUnreachable(f"Error communicating with Lidl API: {err}") from err
 
     def force_update(self) -> None:
         """Force update on next cycle."""
