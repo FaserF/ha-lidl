@@ -15,7 +15,7 @@ from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers import storage
 from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
-    UpdateFailedUnreachable,
+    UpdateFailed,
 )
 from homeassistant.util import dt as dt_util
 
@@ -480,7 +480,7 @@ class LidlDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 )
                 return self.data
 
-            raise UpdateFailedUnreachable(f"Error communicating with Lidl API: {err}") from err
+            raise UpdateFailed(f"Error communicating with Lidl API: {err}") from err
 
     def force_update(self) -> None:
         """Force update on next cycle."""
