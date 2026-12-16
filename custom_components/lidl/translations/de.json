@@ -63,6 +63,9 @@
       "unknown": "Unbekannter Fehler aufgetreten.",
       "privacy_required": "Bitte bestätige den Datenschutzhinweis, um fortzufahren.",
       "cannot_connect": "Verbindung fehlgeschlagen. Bitte Host, Netzwerk oder Dienst prüfen."
+    },
+    "progress": {
+      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft..."
     }
   },
   "options": {
