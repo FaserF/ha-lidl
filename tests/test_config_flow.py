@@ -52,6 +52,10 @@ async def test_flow_user_setup(hass: HomeAssistant) -> None:
             result["flow_id"],
             {CONF_STORE_KEY: "123"},
         )
+        if result.get("step_id") == "privacy":
+            result = await hass.config_entries.flow.async_configure(
+                result["flow_id"], {"privacy_accepted": True}
+            )
         assert result["type"] == "create_entry"
         assert result["title"] == "Lidl Store 123"
         assert result["data"] == {
@@ -91,6 +95,10 @@ async def test_flow_user_setup_belgium(hass: HomeAssistant) -> None:
             result["flow_id"],
             {CONF_STORE_KEY: "BE0101"},
         )
+        if result.get("step_id") == "privacy":
+            result = await hass.config_entries.flow.async_configure(
+                result["flow_id"], {"privacy_accepted": True}
+            )
         assert result["type"] == "create_entry"
         assert result["title"] == "Lidl Lidl Brussels"
         assert result["data"] == {

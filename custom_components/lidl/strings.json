@@ -39,6 +39,13 @@
       "discovery_confirm": {
         "title": "Lidl store found nearby",
         "description": "A Lidl store was discovered near your Home Assistant location:\n\n**{name}**\n{address}, {city}\n\nWould you like to add it?"
+      },
+      "privacy": {
+        "title": "Data Processing & Privacy",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
+        "data": {
+          "privacy_accepted": "I understand and accept this data processing"
+        }
       }
     },
     "abort": {
@@ -53,7 +60,9 @@
       "captcha_required": "Automatic login blocked by Captcha. Please use the Web Login link or paste your callback URL / refresh token.",
       "mfa_failed": "MFA verification failed. Please check the code and try again.",
       "invalid_token": "The refresh token or callback URL is invalid. Please try again.",
-      "unknown": "Unknown error occurred."
+      "unknown": "Unknown error occurred.",
+      "privacy_required": "Please confirm the data processing notice to continue.",
+      "cannot_connect": "Failed to connect. Please check host, network, or service availability."
     }
   },
   "options": {

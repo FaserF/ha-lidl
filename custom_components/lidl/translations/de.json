@@ -39,6 +39,13 @@
       "discovery_confirm": {
         "title": "Lidl-Filiale in der Nähe gefunden",
         "description": "Eine Lidl-Filiale wurde in der Nähe deines Home Assistant Standorts gefunden:\n\n**{name}**\n{address}, {city}\n\nMöchtest du sie hinzufügen?"
+      },
+      "privacy": {
+        "title": "Datenverarbeitung & Datenschutz",
+        "description": "**{integration_name}** — Transparenz-Übersicht:\n\n- **Verarbeitete Daten:** {data_scope}\n- **Ziel:** {destination}\n- **Aktualisierung:** {frequency}\n- **Lokale Speicherung:** {storage}",
+        "data": {
+          "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie"
+        }
       }
     },
     "abort": {
@@ -53,7 +60,9 @@
       "captcha_required": "Automatische Anmeldung durch Captcha blockiert. Bitte nutze den Web-Login Link oder füge den Token manuell ein.",
       "mfa_failed": "MFA-Verifizierung fehlgeschlagen. Bitte überprüfe den Code und versuche es erneut.",
       "invalid_token": "Der Refresh Token oder die Callback-URL ist ungültig. Bitte versuche es erneut.",
-      "unknown": "Unbekannter Fehler aufgetreten."
+      "unknown": "Unbekannter Fehler aufgetreten.",
+      "privacy_required": "Bitte bestätige den Datenschutzhinweis, um fortzufahren.",
+      "cannot_connect": "Verbindung fehlgeschlagen. Bitte Host, Netzwerk oder Dienst prüfen."
     }
   },
   "options": {

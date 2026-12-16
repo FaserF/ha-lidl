@@ -18,6 +18,7 @@ from homeassistant.helpers.selector import (
 )
 
 from .api import LidlAPIClient, Store
+from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import (
     CONF_AUTO_ACTIVATE_COUPONS,
     CONF_CARD_NUMBER,
@@ -72,7 +73,7 @@ SUPPORTED_COUNTRIES = {
 }
 
 
-class LidlConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
+class LidlConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
     """Handle a config flow for Lidl."""
 
     VERSION = 1
@@ -120,7 +121,7 @@ class LidlConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[
             store_key = self._discovery_data.get(CONF_STORE_KEY, "")
             name = self._discovery_data.get("name") or store_key
             title = f"Lidl {name}"
-            return self.async_create_entry(title=title, data=self._discovery_data)
+            return await self.async_finish_with_privacy(title=title, data=self._discovery_data)
 
         return self.async_show_form(step_id="discovery_confirm")
 
@@ -596,7 +597,7 @@ class LidlConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[
                 }
                 if self._refresh_token:
                     entry_data[CONF_REFRESH_TOKEN] = self._refresh_token
-                return self.async_create_entry(title=title, data=entry_data)
+                return await self.async_finish_with_privacy(title=title, data=entry_data)
             errors["base"] = "unknown"
 
         options: dict[str, str] = {}
@@ -623,7 +624,7 @@ class LidlConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[
         return LidlOptionsFlowHandler(config_entry)
 
 
-class LidlOptionsFlowHandler(config_entries.OptionsFlow):
+class LidlOptionsFlowHandler(BaseOptionsFlow):
     """Handle options flow for Lidl."""
 
     def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
