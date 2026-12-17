@@ -1,10 +1,8 @@
-# Hermes Fleet Configuration
 type: ha-integration
-
 ha_integration:
   domain: lidl
   categories:
-    - productivity_information.shopping_groceries
+  - productivity_information.shopping_groceries
 profile: full
 openhands:
   enabled: true
@@ -15,16 +13,17 @@ code_review:
 releases:
   enabled: true
 permissions:
-  # admins: (optional — omit to auto-detect from repo owner + collaborator write/admin permissions)
-  # admins:
-  #   - FaserF
-  #   - Eidolf
   allow_collaborators: true
   public_actions:
-    - review
-    - help
+  - review
+  - help
   restricted_actions:
-    - resolve
-    - autofix
-    - pause
-  min_ha_version: "2026.11.0"
+  - resolve
+  - autofix
+  - pause
+  min_ha_version: 2026.11.0
+frontend:
+  enabled: true
+  mode: ha-panel
+  panel:
+    show_in_sidebar: false

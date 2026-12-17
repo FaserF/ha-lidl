@@ -12,7 +12,8 @@
     "cloud"
   ],
   "dependencies": [
-    "http"
+    "http",
+    "panel_custom"
   ],
   "documentation": "https://github.com/FaserF/ha-lidl",
   "iot_class": "cloud_polling",

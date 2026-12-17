@@ -188,3 +188,5 @@ resource.py
 
 .ruff_cache/
 *.pyc
+node_modules/
+frontend/node_modules/
