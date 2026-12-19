@@ -27,7 +27,7 @@ frontend:
   mode: ha-panel
   panel:
     show_in_sidebar: false
-deprecated: false
+deprecated: true
 pages:
   enabled: true
 sponsors:
