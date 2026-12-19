@@ -1,4 +1,5 @@
 {
+  "has_frontend_panel": true,
   "scripts": {
     "changelog_lib.py": "1.5.0",
     "check_encoding.py": "1.5.0",
@@ -10,6 +11,7 @@
     "openhands_resolver_helpers.py": "1.5.0",
     "release_details.py": "1.5.0",
     "release_sync.py": "1.5.0",
+    "render_pages.py": "1.5.0",
     "render_readme.py": "1.5.0",
     "scaffold_lib.py": "1.5.0",
     "smart_beta.py": "1.5.0",
@@ -18,6 +20,6 @@
     "workflow_error_reporter.py": "1.5.0"
   },
   "sync_tool_version": "1.5.0",
-  "template_ref": "v1.5.3",
+  "template_ref": "v1",
   "template_repo": "FaserF/repo-template"
 }
