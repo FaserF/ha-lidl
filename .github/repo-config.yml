@@ -27,3 +27,24 @@ frontend:
   mode: ha-panel
   panel:
     show_in_sidebar: false
+deprecated: false
+pages:
+  enabled: true
+sponsors:
+  enabled: true
+  github: FaserF
+  paypal: FaserF
+readme:
+  managed: true
+  owner: FaserF
+  repo_name: ha-lidl
+  title: Lidl Weekly Offers
+  tagline: A Home Assistant integration that fetches weekly offers, discounts, upcoming
+    deal previews, active coupons, and digital receipts for your local Lidl store
+    directly from the official Lidl Plus API.
+  docs_url: https://faserf.github.io/ha-lidl/
+  banner:
+    mode: capsule
+  quick_links: true
+  show_support: true
+  show_agent_commands: true

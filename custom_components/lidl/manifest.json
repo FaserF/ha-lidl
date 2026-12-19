@@ -15,7 +15,7 @@
     "http",
     "panel_custom"
   ],
-  "documentation": "https://github.com/FaserF/ha-lidl",
+  "documentation": "https://faserf.github.io/ha-lidl/",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/FaserF/ha-lidl/issues",
   "quality_scale": "platinum",

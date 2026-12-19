@@ -1,5 +1,11 @@
 <!-- readme:header-start -->
-# ha-lidl
+<!-- ha-marketplace:exclude-start -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=Lidl%20Weekly%20Offers&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=A%20Home%20Assistant%20integration%20that%20fetches%20weekly%20offers%2C%20discounts%2C%20upcoming%20deal%20previ...&descAlignY=68&descSize=18" alt="Lidl Weekly Offers Banner" width="100%">
+</p>
+<!-- ha-marketplace:exclude-end -->
+
+# Lidl Weekly Offers
 
 <!-- ha-marketplace:exclude-start -->
 [![CI](https://github.com/FaserF/ha-lidl/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-lidl/actions/workflows/ci.yml)
@@ -8,18 +14,29 @@
 [![License](https://img.shields.io/github/license/FaserF/ha-lidl.svg?style=flat-square)](LICENSE)
 [![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-lidl&category=integration)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=lidl)
+[![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://faserf.github.io/ha-lidl/)
 <!-- ha-marketplace:exclude-end -->
+
+A Home Assistant integration that fetches weekly offers, discounts, upcoming deal previews, active coupons, and digital receipts for your local Lidl store directly from the official Lidl Plus API.
 
 ## 🧭 Quick Links
 
 | | | | |
 | :--- | :--- | :--- | :--- |
-| [📖 Repository](https://github.com/FaserF/ha-lidl) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-lidl/issues) |
-| [🛡️ Security](SECURITY.md) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+| [📖 Docs](https://faserf.github.io/ha-lidl/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-lidl/issues) |
+| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
 <!-- readme:header-end -->
 
+<!-- readme:docs-start -->
+## 📖 Documentation & Guides
+
+> Browse the interactive documentation UI at **[https://faserf.github.io/ha-lidl/](https://faserf.github.io/ha-lidl/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+
+[🛡️ Security](https://faserf.github.io/ha-lidl/security/)
+<!-- readme:docs-end -->
+
 <!-- readme:custom-start -->
-﻿<div align="center">
+<div align="center">
   <h1>Lidl Weekly Offers (for Home Assistant) 🛒</h1>
   <p><strong>A secure, robust Home Assistant integration that fetches weekly offers, discounts, upcoming deal previews, coupons, and digital receipts for your local Lidl store directly from the official Lidl Plus API.</strong></p>
 
@@ -389,6 +406,8 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 3. Download the integration and restart Home Assistant.
 4. Add the integration via **Settings → Devices & Services → Add Integration** (`lidl`).
 
+> 💡 **Browse all FaserF Home Assistant integrations & add-ons:** [https://fabiseitz.de/ha](https://fabiseitz.de/ha)
+
 <!-- ha-marketplace:exclude-end -->
 <!-- readme:install-end -->
 
@@ -403,6 +422,8 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 [![PayPal](https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/FaserF)
 
 </div>
+
+More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
