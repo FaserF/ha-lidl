@@ -912,9 +912,19 @@ class LidlDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 from html.parser import HTMLParser
 
                 class ReceiptParser(HTMLParser):
+                    """One item per receipt line.
+
+                    Lidl's printed receipt splits a line into several
+                    <span class="article"> elements that all carry the same
+                    data-art-* attributes, so collecting every span repeats
+                    the line 7-16 times. Consecutive spans with identical
+                    article attributes belong to the same line.
+                    """
+
                     def __init__(self):
                         super().__init__()
                         self.items = []
+                        self._last_key = None
 
                     def handle_starttag(self, tag, attrs):
                         if tag.lower() != "span":
@@ -926,8 +936,15 @@ class LidlDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                             return
 
                         name = attrs.get("data-art-description")
+                        key = (
+                            name,
+                            attrs.get("data-art-id"),
+                            attrs.get("data-art-quantity"),
+                            attrs.get("data-unit-price"),
+                        )
 
-                        if name:
+                        if name and key != self._last_key:
+                            self._last_key = key
                             self.items.append(
                                 {
                                     "name": unescape(name),
