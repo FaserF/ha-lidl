@@ -27,11 +27,7 @@ frontend:
   mode: ha-panel
   panel:
     show_in_sidebar: false
-<<<<<<< HEAD
 deprecated: false
-=======
-deprecated: false
->>>>>>> 830c7060541159d2bf137fa3ad20f918577f7b3f
 pages:
   enabled: true
 sponsors:

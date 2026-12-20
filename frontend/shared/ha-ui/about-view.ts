@@ -113,14 +113,36 @@ export const haAboutStyles = css`
   }
 `;
 
-export async function fetchOpenGitHubIssues(githubRepo: string): Promise<GitHubIssueItem[]> {
+const GITHUB_ISSUES_TTL_MS = 5 * 60 * 1000;
+const _issuesCache = new Map<string, { at: number; items: GitHubIssueItem[] }>();
+
+export async function fetchOpenGitHubIssues(
+  githubRepo: string,
+  force = false,
+): Promise<GitHubIssueItem[]> {
   if (!githubRepo) return [];
-  const res = await fetch(`https://api.github.com/repos/${githubRepo}/issues?state=open&per_page=8`, {
-    headers: { Accept: "application/vnd.github+json" },
-  });
-  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-  const data = (await res.json()) as Array<GitHubIssueItem & { pull_request?: unknown }>;
-  return data.filter((item) => !item.pull_request);
+  const cached = _issuesCache.get(githubRepo);
+  if (!force && cached && Date.now() - cached.at < GITHUB_ISSUES_TTL_MS) {
+    return cached.items;
+  }
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : undefined;
+  const timer = controller ? setTimeout(() => controller.abort(), 5000) : undefined;
+  try {
+    const res = await fetch(`https://api.github.com/repos/${githubRepo}/issues?state=open&per_page=8`, {
+      headers: { Accept: "application/vnd.github+json" },
+      signal: controller?.signal,
+    });
+    if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+    const data = (await res.json()) as Array<GitHubIssueItem & { pull_request?: unknown }>;
+    const items = data.filter((item) => !item.pull_request);
+    _issuesCache.set(githubRepo, { at: Date.now(), items });
+    return items;
+  } catch (err) {
+    if (cached) return cached.items;
+    throw err;
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
 }
 
 export function renderAboutView(
@@ -188,8 +210,13 @@ export function renderAboutView(
 
             <div class="ha-glass-card">
               <div class="ha-hero-eyebrow">Credits & Attribution</div>
-              <p style="margin:8px 0 0;font-size:0.86rem;line-height:1.5">
-                Built with the <strong>HA-UI Standard</strong>${meta.codeowners.length ? ` (${meta.codeowners.join(", ")})` : ""}.
+              <p style="margin:8px 0 0;font-size:0.86rem;line-height:1.55">
+                Powered by the
+                <a href="https://github.com/FaserF/repo-template" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;text-decoration:none">
+                  HA-UI Standard (FaserF/repo-template) ↗
+                </a>
+                — a unified, glassmorphic Home Assistant panel &amp; configuration framework maintained by
+                <a href="https://github.com/FaserF" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;text-decoration:none">@FaserF</a>${meta.codeowners.length ? ` (${meta.codeowners.join(", ")})` : ""}.
               </p>
               ${meta.credits.length
                 ? html`
@@ -282,6 +309,14 @@ function renderIssuesSubView(
           </a>
         `,
       )}
+    </div>
+    <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--ha-ui-glass-border);font-size:0.74rem;color:var(--muted);text-align:center;" data-faserf-footer>
+      <a href="https://github.com/FaserF" target="_blank" rel="noopener noreferrer" data-faserf-footer-profile style="color:var(--accent);margin:0 8px;">@FaserF ↗</a>
+      <a href="https://fabiseitz.de/sponsor.html" target="_blank" rel="noopener noreferrer" data-faserf-footer-sponsor style="color:var(--accent);margin:0 8px;">♥ Support / Donate</a>
+      <a href="https://github.com/FaserF/repo-template" target="_blank" rel="noopener noreferrer" data-faserf-footer-attribution style="color:var(--accent);margin:0 8px;">FaserF/repo-template</a>
+      <div data-faserf-ai-notice style="margin-top:6px;opacity:0.8;">
+        AI Transparency: Artificial intelligence assists in developing and maintaining FaserF open-source repositories under human oversight.
+      </div>
     </div>
   `;
 }

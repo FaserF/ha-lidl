@@ -46,37 +46,6 @@ A Home Assistant integration that fetches weekly offers, discounts, upcoming dea
 
 ---
 
-## 🧭 Quick Links
-
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [✨ Features](#-features) | [📦 Installation](#-installation) | [⚙️ Configuration](#-configuration) | [🔐 Lidl Plus Login](#-lidl-plus-login-optional) |
-| [🛠️ Options](#-options-flow) | [🧑‍💻 Development](#-development) | [📄 License](#-license) | |
-
-### Why use this integration?
-
-Instead of scraping brittle public HTML pages (which constantly break) or using heavy headless browser setups, this integration connects directly to Lidl's official mobile app backend endpoints. By utilizing `curl_cffi` for advanced TLS fingerprinted client impersonation, it retrieves structured weekly store brochures and discount offers in real-time.
-
----
-
-### 🛒 Supermarket Family & Deals Hub
-
-Check out our full collection of Home Assistant supermarket integrations and the multi-store aggregator:
-
-| Repository | Description |
-| :--- | :--- |
-| 🏷️ [**Grocery Deals (ha-grocery-deals)**](https://github.com/FaserF/ha-grocery-deals) | **Smart multi-store price comparison hub (aggregates all 5 integrations)** |
-| 🔴 [**ha-rewe**](https://github.com/FaserF/ha-rewe) | REWE weekly offers, bonus points, coupons & product filters |
-| 🟡 [**ha-edeka**](https://github.com/FaserF/ha-edeka) | EDEKA weekly offers, discounts & PAYBACK card |
-| ⚪ [**ha-aldi**](https://github.com/FaserF/ha-aldi) | ALDI Süd & ALDI Nord weekly flyers & brochures |
-| 🔴 [**ha-norma**](https://github.com/FaserF/ha-norma) | Norma weekly store discounts & flyer offers |
-
----
-
-It groups all sensors under a single market device and implements advanced lock-serialization, random jitter delays, storage caching, and exponential backoffs to keep your setup secure and prevent rate-limiting bans.
-
----
-
 ## ✨ Features
 
 - **🛒 Detailed Offers Sensors**:
@@ -109,21 +78,6 @@ It groups all sensors under a single market device and implements advanced lock-
 
 ---
 
-## ❤️ Support This Project
-
-> I maintain this integration in my **free time alongside my regular job**.
->
-> **This project is and will always remain 100% free.**
->
-> Donations are completely voluntary — but they help me stay motivated and dedicate more time to maintaining open-source tools!
-
-<div align="center">
-
-
-</div>
-
----
-
 ## 🔌 Recommended Hardware & Ecosystem Links
 
 | Device / Service | Integration Use Case | Link |
@@ -134,58 +88,10 @@ It groups all sensors under a single market device and implements advanced lock-
 ---
 
 <!-- ha-marketplace:exclude-start -->
-## 📦 Installation
-
-### Home Assistant Marketplace (fka HACS) (Recommended)
-
-This integration is available via the official Home Assistant **Marketplace** (HA 2026.11+) or as a custom repository.
-
-1. Open Marketplace in Home Assistant.
-2. Click on the three dots in the top right corner and select **Custom repositories**.
-3. Add `FaserF/ha-lidl` with category **Integration**.
-4. Search for "Lidl Weekly Offers".
-5. Install and restart Home Assistant.
-
-
-### Manual Installation
-
-1. Download the latest release zip file.
-2. Extract the `custom_components/lidl` folder into your Home Assistant's `custom_components` directory.
-3. Restart Home Assistant.
-
----
-
-### 🌍 Supported Countries
-
-This integration supports **28 countries** operating on the Lidl Plus API infrastructure:
-
-| Country | Code | Country | Code | Country | Code |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 🇦🇹 Austria | `AT` | 🇧🇪 Belgium | `BE` | 🇧🇬 Bulgaria | `BG` |
-| 🇨🇭 Switzerland | `CH` | 🇨🇿 Czech Republic | `CZ` | 🇩🇪 Germany | `DE` |
-| 🇩🇰 Denmark | `DK` | 🇪🇪 Estonia | `EE` | 🇪🇸 Spain | `ES` |
-| 🇫🇮 Finland | `FI` | 🇫🇷 France | `FR` | 🇬🇧 United Kingdom | `GB` |
-| 🇬🇷 Greece | `GR` | 🇭🇷 Croatia | `HR` | 🇭🇺 Hungary | `HU` |
-| 🇮🇪 Ireland | `IE` | 🇮🇹 Italy | `IT` | 🇱🇹 Lithuania | `LT` |
-| 🇱🇺 Luxembourg | `LU` | 🇱🇻 Latvia | `LV` | 🇳🇱 Netherlands | `NL` |
-| 🇵🇱 Poland | `PL` | 🇵🇹 Portugal | `PT` | 🇷🇴 Romania | `RO` |
-| 🇸🇪 Sweden | `SE` | 🇸🇮 Slovenia | `SI` | 🇸🇰 Slovakia | `SK` |
-| 🇺🇸 United States | `US` | | | | |
-
-> **Note for US users**: Lidl Plus launched in the United States in 2026. The US region uses the same shared Lidl Plus API infrastructure (`stores.lidlplus.com`, `offers.lidlplus.com`) as European countries. The Accept-Language header is automatically set to `en-US` and the website link resolves to `lidl.com`.
-
-#### ❌ Unsupported Countries & Technical Reasons
-
-- **🇨🇦 / 🇦🇺 / 🇳🇿 / 🇯🇵 / 🇨🇳 / Non-Lidl countries**: Lidl does not operate stores or Lidl Plus mobile services in these regions.
-
----
-<!-- ha-marketplace:exclude-end -->
-
 ## ⚙️ Configuration
 
 1. Navigate to **Settings > Devices & Services** in Home Assistant.
 2. Click **Add Integration** and search for **Lidl Weekly Offers**.
-
 
 3. Select your country.
 4. Enter your ZIP code or city name to search for nearby Lidl stores.
@@ -358,7 +264,6 @@ The community has built dedicated cards to display Lidl discounts beautifully in
 
 A dedicated Lovelace card maintained by the community:
 
-
 ---
 
 ## 🧑‍💻 Development
@@ -389,10 +294,6 @@ pytest
 ```
 
 ---
-
-## 📄 License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 <!-- readme:custom-end -->
 
 <!-- readme:install-start -->
@@ -423,7 +324,7 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 </div>
 
-More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
+More sponsorship options: [https://github.com/sponsors/FaserF](https://github.com/sponsors/FaserF)
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
