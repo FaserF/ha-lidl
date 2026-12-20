@@ -88,7 +88,9 @@ async def async_setup(hass: core.HomeAssistant, config: dict[str, Any]) -> bool:
             await _async_discover_stores(hass)
 
         if hass.is_running:
-            hass.async_create_task(_async_discover_stores(hass))
+            hass.async_create_background_task(
+                _async_discover_stores(hass), f"{DOMAIN}_discover_stores"
+            )
         else:
             hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, _on_ha_started)
 
@@ -254,7 +256,9 @@ async def async_setup_entry(
             await _async_discover_stores(hass)
 
         if hass.is_running:
-            hass.async_create_task(_async_discover_stores(hass))
+            hass.async_create_background_task(
+                _async_discover_stores(hass), f"{DOMAIN}_discover_stores"
+            )
         else:
             hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, _on_ha_started)
 
