@@ -1,1 +1,10 @@
-{}
+type: ha-integration
+eco: ha
+branch: main
+site:
+  title: Lidl Weekly Offers
+features:
+  search: true
+  edit_link: true
+  last_updated: true
+  github_alerts: true

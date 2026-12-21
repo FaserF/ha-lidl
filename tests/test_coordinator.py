@@ -808,6 +808,19 @@ async def test_fetch_receipt_details_html_receipt(
                         data-art-quantity="2"
                         data-unit-price="1.29 €">
                     </span>
+                    <!-- same line, next chunk: must not become a second item -->
+                    <span class="article"
+                        data-art-description="Milk &amp; Cream"
+                        data-art-id="123456"
+                        data-art-quantity="2"
+                        data-unit-price="1.29 €">
+                    </span>
+                    <span class="article"
+                        data-art-description="Milk &amp; Cream"
+                        data-art-id="123456"
+                        data-art-quantity="2"
+                        data-unit-price="1.29 €">
+                    </span>
                     <span class="article"
                         data-art-description="Bread"
                         data-art-id="654321"

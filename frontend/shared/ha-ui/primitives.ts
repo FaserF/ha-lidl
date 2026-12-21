@@ -322,3 +322,62 @@ export function renderGlassModal(opts: GlassModalOptions): TemplateResult | type
     </div>
   `;
 }
+
+export function renderNonLinearLoader(
+  variant: "dual-ring" | "dots" = "dual-ring",
+  label = "Loading…"
+): TemplateResult {
+  if (variant === "dots") {
+    return html`
+      <span class="ha-nl-dots" role="status" aria-label=${label}>
+        <span class="ha-nl-dot"></span>
+        <span class="ha-nl-dot" style="animation-delay:-0.16s"></span>
+        <span class="ha-nl-dot" style="animation-delay:-0.32s"></span>
+      </span>
+    `;
+  }
+  return html`<span class="ha-nl-spinner" role="status" aria-label=${label}></span>`;
+}
+
+export function renderCopyableValue(value: string, label?: string): TemplateResult {
+  const onCopy = (ev: Event) => {
+    ev.stopPropagation();
+    void globalThis.navigator?.clipboard?.writeText(value).catch(() => undefined);
+  };
+  return html`
+    <button
+      type="button"
+      class="ha-ui-btn"
+      style="padding:3px 8px;font-family:var(--faserf-font-mono, monospace);font-size:0.78rem"
+      title="Copy to clipboard"
+      aria-label=${label ?? `Copy ${value}`}
+      @click=${onCopy}
+    >
+      ${value}
+    </button>
+  `;
+}
+
+export function renderKeyboardShortcutsModal(
+  open: boolean,
+  onClose: () => void,
+  shortcuts: ReadonlyArray<{ keys: string; description: string }>
+): TemplateResult | typeof nothing {
+  return renderGlassModal({
+    open,
+    title: "Keyboard Shortcuts",
+    onClose,
+    body: html`
+      <div style="display:flex;flex-direction:column;gap:8px">
+        ${shortcuts.map(
+          (item) => html`
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--ha-ui-glass-border)">
+              <span style="font-size:0.86rem">${item.description}</span>
+              <kbd style="padding:2px 7px;border-radius:6px;border:1px solid var(--ha-ui-glass-border);font-family:var(--faserf-font-mono, monospace);font-size:0.75rem">${item.keys}</kbd>
+            </div>
+          `
+        )}
+      </div>
+    `,
+  });
+}
