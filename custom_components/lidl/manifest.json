@@ -24,7 +24,7 @@
     "pydantic>=2.10.0",
     "lidl-plus>=0.3.5",
     "qrcode>=8.0",
-    "faserf-ha-templates@https://github.com/FaserF/repo-template/releases/download/v2.8.1/faserf_ha_templates-2.4.0-py3-none-any.whl"
+    "faserf-ha-templates@https://github.com/FaserF/repo-template/releases/download/v7.0.1/faserf_ha_templates-2.4.0-py3-none-any.whl"
   ],
   "version": "1.3.2-dev0"
 }
